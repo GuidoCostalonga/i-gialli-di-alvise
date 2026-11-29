@@ -13,7 +13,8 @@ Sito della serie di romanzi gialli per ragazzi «I gialli di Alvise» di Guido C
 | `CNAME` | Dominio personalizzato per GitHub Pages |
 
 Il sito non usa cookie né servizi di statistica di terzi. Conta le visite in forma anonima
-(pagina, giorno, sito di provenienza, tipo di dispositivo) con due funzioni di servizio su Supabase:
+(pagina, giorno, sito di provenienza, tipo di dispositivo, luogo approssimativo ricavato
+con la banca dati libera DB-IP caricata su Supabase, senza salvare l'indirizzo IP) con due funzioni di servizio su Supabase:
 il codice sta in `supabase/`, la spiegazione per i lettori in `riservatezza/`.
 La pagina `statistiche/` mostra i numeri ed è protetta da una password custodita nel segreto
 `STATISTICHE_PASSWORD` del progetto Supabase, mai nel codice.
