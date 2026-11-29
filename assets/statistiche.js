@@ -17,6 +17,12 @@
     503: 'La password non è ancora stata impostata nel servizio.',
   };
 
+  let nomiPaesi = null;
+  try { nomiPaesi = new Intl.DisplayNames(['it'], { type: 'region' }); } catch (e) { nomiPaesi = null; }
+  const nomePaese = (codice) => {
+    try { return (nomiPaesi && nomiPaesi.of(codice)) || codice; } catch (e) { return codice; }
+  };
+
   const $ = (id) => document.getElementById(id);
   const numero = (n) => Number(n || 0).toLocaleString('it-IT', { useGrouping: 'always' });
   const crea = (nome, testo, classe) => {
@@ -77,6 +83,9 @@
     mostraElenco($('provenienze'), dati.provenienze, NOMI_VOCI);
     mostraElenco($('dispositivi'), dati.dispositivi, NOMI_VOCI);
     mostraElenco($('pagine'), dati.pagine, NOMI_PAGINE);
+    mostraElenco($('paesi'), (dati.paesi || []).map((v) => ({ voce: nomePaese(v.voce), n: v.n })));
+    mostraElenco($('regioni'), dati.regioni);
+    mostraElenco($('citta'), dati.citta);
     $('aggiornato').textContent = dati.aggiornato ? 'Aggiornato alle ' + dati.aggiornato.slice(11) + ' del ' + giornoLeggibile(dati.aggiornato.slice(0, 10)) + '.' : '';
     $('dal').textContent = dati.dal ? 'Il conteggio è iniziato il ' + new Date(dati.dal + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + '.' : 'Il conteggio non ha ancora registrato visite.';
     $('ingresso').hidden = true;

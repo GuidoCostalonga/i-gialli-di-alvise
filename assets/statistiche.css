@@ -38,3 +38,6 @@
 .stat__elenco li span:last-child { font-family: var(--titolo); font-variant-numeric: tabular-nums; }
 .stat__elenco .vuoto { color: var(--grigio); font-style: italic; }
 .stat__elenco .vuoto::before { display: none; }
+.stat__colonne--tre { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 2rem; margin-top: .4rem; }
+.stat__quadro h3 { font-family: var(--titolo); font-size: 1.05rem; text-transform: uppercase; letter-spacing: .03em; margin: 1.4rem 0 0; }
+.stat__nota a { color: var(--rosso-scuro); }
