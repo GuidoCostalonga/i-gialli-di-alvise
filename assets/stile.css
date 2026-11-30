@@ -353,3 +353,55 @@ html.lf-carattere .volume__sotto, html.lf-carattere .scheda__dote, html.lf-carat
 .riservatezza ul { padding-left: 1.2rem; }
 .riservatezza li { margin-bottom: .4rem; }
 .riservatezza__data { margin-top: 2.2rem; color: var(--grigio); font-style: italic; }
+
+/* Prima schermata sul telefono: copertine più piccole e i tre libri subito a portata di dito */
+.apertura__libri { display: none; }
+@media (max-width: 46rem) {
+  .apertura__copertine { max-width: 17rem; margin-bottom: .4rem; }
+  .apertura__libri { display: grid; order: -1; gap: .5rem; width: 100%; max-width: 26rem; margin: 0 auto 1.6rem; }
+  .apertura__libri-titolo { font-family: var(--titolo); text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; color: var(--rosso); margin: 0 0 .1rem; text-align: center; }
+  .apertura__libri a { display: grid; grid-template-columns: 2.2rem 1fr; column-gap: .7rem; align-items: center; padding: .55rem .8rem; border: 2px solid var(--china); background: #fff; color: var(--china); text-decoration: none; font-family: var(--titolo); text-transform: uppercase; font-size: 1rem; box-shadow: 3px 3px 0 var(--china); }
+  .apertura__libri a:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--china); }
+  .apertura__libri a:focus-visible { outline: 3px solid var(--rosso); outline-offset: 2px; }
+  .apertura__libri span { grid-row: 1 / 3; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; background: var(--rosso); color: #fff; font-size: 1.1rem; }
+  .apertura__libri small { font-family: var(--testo); text-transform: none; font-size: 1rem; color: var(--grigio); line-height: 1.2; }
+}
+@media print { .apertura__libri { display: none; } }
+
+/* Avviso del quarto volume */
+.avviso { background: var(--china); color: #f3f0e8; }
+.avviso__dentro { max-width: 40rem; margin: 0 auto; }
+.avviso .occhiello { color: #ff8a7d; }
+.avviso h2, .avviso h3 { color: #fff; font-size: clamp(1.7rem, 4.4vw, 2.6rem); margin-bottom: .8rem; }
+.avviso a { color: #fff; }
+.avviso__modulo { margin-top: 1.4rem; }
+.avviso__modulo > label { display: block; font-family: var(--titolo); text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; margin-bottom: .45rem; }
+.avviso__riga { display: flex; flex-wrap: wrap; gap: .6rem; }
+.avviso__riga input { flex: 1 1 14rem; min-width: 0; font: inherit; padding: .7rem .85rem; border: 2px solid #fff; background: #fff; color: var(--china); border-radius: 0; }
+.avviso__riga input:focus-visible, .avviso__consenso input:focus-visible { outline: 3px solid var(--rosso); outline-offset: 2px; }
+.avviso .bottone { border-color: var(--rosso); }
+.avviso .bottone:hover { background: #fff; color: var(--china); border-color: #fff; }
+.avviso .bottone:disabled { opacity: .6; cursor: wait; }
+.avviso__consenso { display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; align-items: start; margin: 1rem 0 0; font-size: 1rem; line-height: 1.45; }
+.avviso__consenso input { width: 1.3rem; height: 1.3rem; margin: .15rem 0 0; accent-color: var(--rosso); }
+.avviso__esito { min-height: 1.5em; margin: .9rem 0 0; font-weight: 600; color: #b9f0c4; }
+.avviso__esito--errore { color: #ffb3aa; }
+.avviso__nota { margin-top: 1.2rem; font-size: 1rem; color: #cfcabe; }
+.avviso__trappola { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Pagina «Per la classe» */
+.classe .dentro { max-width: var(--largo); margin: 0 auto; }
+.classe__titolo { margin-bottom: 1rem; }
+.classe__cosa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0 0 3rem; }
+.classe__cosa div { border-top: 3px solid var(--china); padding-top: .7rem; }
+.classe__cosa dt { font-family: var(--titolo); text-transform: uppercase; font-size: 1rem; margin-bottom: .3rem; }
+.classe__cosa dd { margin: 0; color: var(--grigio); }
+.classe__volume { display: grid; grid-template-columns: 9rem 1fr; gap: 1.6rem; align-items: start; padding: 1.6rem 0; border-top: 1px solid var(--filetto); }
+.classe__copertina img { width: 100%; height: auto; border: 1px solid var(--china); box-shadow: 5px 5px 0 var(--china); }
+.classe__volume h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); margin: .2rem 0 .8rem; }
+.classe__file { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.classe__file li { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; }
+.classe__file a { font-weight: 700; color: var(--rosso-scuro); }
+.classe__file span { color: var(--grigio); font-size: .95rem; }
+.classe__nota { margin-top: 1.4rem; max-width: 44rem; }
+@media (max-width: 30rem) { .classe__volume { grid-template-columns: 6rem 1fr; gap: 1rem; } }

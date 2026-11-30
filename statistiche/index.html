@@ -51,6 +51,25 @@
     <p class="stat__nota">Quante volte qualcuno è arrivato sul sito da fuori: da un motore di ricerca, da un collegamento, oppure scrivendo l’indirizzo.</p>
     <dl class="stat__numeri" id="numeri-ingressi"></dl>
 
+    <h2>Clic verso Amazon</h2>
+    <p class="stat__nota">Quante volte qualcuno ha toccato «Acquista su Amazon» o una copertina. Non sono vendite: dicono quanti sono arrivati fino al negozio.</p>
+    <dl class="stat__numeri" id="numeri-clic"></dl>
+    <div class="stat__colonne">
+      <div>
+        <h3>Per libro</h3>
+        <p class="stat__nota">Ultimi trenta giorni.</p>
+        <ol class="stat__elenco" id="clic-libri"></ol>
+      </div>
+      <div>
+        <h3>Da quale pagina</h3>
+        <p class="stat__nota">Ultimi trenta giorni.</p>
+        <ol class="stat__elenco" id="clic-pagine"></ol>
+      </div>
+    </div>
+
+    <h2>Avviso del quarto volume</h2>
+    <p class="stat__nota">Indirizzi iscritti finora: <strong id="iscritti">0</strong>. Per avere l’elenco al momento dell’annuncio, scaricarlo dal pannello di Supabase, tabella «alvise_avvisi»; dopo l’invio va svuotata, come promesso nella pagina riservatezza.</p>
+
     <h2>Pagine viste</h2>
     <p class="stat__nota">Tutte le pagine aperte, compresi i passaggi da una pagina all’altra del sito.</p>
     <dl class="stat__numeri" id="numeri-pagine"></dl>
@@ -100,6 +119,14 @@
     <p class="stat__nota" id="dal"></p>
     <p class="stat__nota">Localizzazione tramite <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener">CC BY 4.0</a>.</p>
   </div>
+  </section>
+  <section class="sezione stat__questo">
+    <div class="dentro">
+      <h2>Questo dispositivo</h2>
+      <p class="stat__nota" id="stato-conteggio">Le visite fatte da questo telefono o computer vengono contate.</p>
+      <p><button class="bottone bottone--chiaro" type="button" id="non-contare">Non contare le mie visite</button></p>
+      <p class="stat__nota">La scelta vale solo per questo programma di navigazione: va ripetuta su ogni telefono o computer che usa. Si perde se cancella i dati del sito.</p>
+    </div>
   </section>
 </main>
 <script src="../assets/statistiche.js" defer></script>

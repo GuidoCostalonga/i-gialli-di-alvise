@@ -4,17 +4,24 @@ Sito della serie di romanzi gialli per ragazzi «I gialli di Alvise» di Guido C
 
 ## Com'è fatto
 
+Sito statico su GitHub Pages, senza passaggi di compilazione: HTML, CSS e JavaScript scritti a mano.
+
 | Percorso | Contenuto |
 |---|---|
-| `index.html` | La pagina: libri, famiglia Bertolin, primo capitolo, sezione per genitori e insegnanti, autore |
-| `assets/stile.css` | Lo stile: china e un solo rosso (`#c43a2f`) |
-| `assets/img/` | Copertine e tavole |
-| `assets/fonts/` | Caratteri Crimson Pro, Caveat e Archivo Black, serviti dal sito stesso |
+| `index.html` | Pagina iniziale: libri, famiglia Bertolin, primo capitolo, genitori e insegnanti, autore, avviso del quarto volume |
+| `libri/` | Una pagina per volume, con scheda (formati, prezzi, ISBN) e dati strutturati |
+| `giochi/` | Sei giochi; in fondo a ciascuno, l'invito al libro collegato |
+| `per-la-classe/` | Materiali gratuiti in PDF: quaderno, versione ad alta leggibilità, guida per l'insegnante |
+| `genitori-e-insegnanti/`, `glossario/`, `grazie-aid/`, `riservatezza/` | Pagine di approfondimento |
+| `statistiche/` | Pagina riservata, protetta da password, con visite, clic verso Amazon e iscritti all'avviso |
+| `assets/` | Stile, caratteri serviti dal sito stesso, immagini (`img/condivisione/` per le anteprime dei social), script |
+| `supabase/` | Migrazioni e funzioni di servizio del contatore, dei clic e dell'avviso |
+| `scripts/carica-geo.py` | Aggiornamento della banca dati di localizzazione DB-IP |
 | `CNAME` | Dominio personalizzato per GitHub Pages |
 
 Il sito non usa cookie né servizi di statistica di terzi. Conta le visite in forma anonima
 (pagina, giorno, sito di provenienza, tipo di dispositivo, luogo approssimativo ricavato
-con la banca dati libera DB-IP caricata su Supabase, senza salvare l'indirizzo IP) con due funzioni di servizio su Supabase:
+con la banca dati libera DB-IP caricata su Supabase, senza salvare l'indirizzo IP) con le funzioni di servizio su Supabase (`alvise-visita` per visite e clic verso Amazon, `alvise-avviso` per l'avviso del quarto volume, `alvise-statistiche` per la pagina riservata):
 il codice sta in `supabase/`, la spiegazione per i lettori in `riservatezza/`.
 La pagina `statistiche/` mostra i numeri ed è protetta da una password custodita nel segreto
 `STATISTICHE_PASSWORD` del progetto Supabase, mai nel codice.

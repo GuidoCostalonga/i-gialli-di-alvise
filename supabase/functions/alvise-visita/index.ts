@@ -2,6 +2,8 @@
 // Non salva indirizzo IP né stringa del navigatore: solo pagina, provenienza, tipo di dispositivo
 // e luogo approssimativo (paese; regione e città solo per l'Italia), ricavato dalla banca dati libera DB-IP.
 // L'indirizzo IP serve solo per la ricerca del luogo e poi viene dimenticato.
+// Con il campo «c» (1, 2 o 3) registra invece un clic su «Acquista su Amazon» per quel volume:
+// solo libro, pagina e tipo di dispositivo.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const ORIGINE = "https://igiallidialvise.it";
@@ -66,7 +68,7 @@ Deno.serve(async (req: Request) => {
   const navigatore = req.headers.get("user-agent") ?? "";
   if (!navigatore || AUTOMI.test(navigatore)) return risposta(204);
 
-  let dati: { p?: unknown; r?: unknown };
+  let dati: { p?: unknown; r?: unknown; c?: unknown };
   try {
     const testo = await req.text();
     if (testo.length > 2000) return risposta(413);
@@ -80,6 +82,17 @@ Deno.serve(async (req: Request) => {
   const banca = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
+  if (dati.c !== undefined) {
+    const libro = Number(dati.c);
+    if (![1, 2, 3].includes(libro)) return risposta(400);
+    const clic = await banca.from("alvise_clic").insert({ pagina, libro, dispositivo: leggiDispositivo(navigatore) });
+    if (clic.error) {
+      console.error("alvise-visita: clic non registrato:", clic.error.message);
+      return risposta(500);
+    }
+    return risposta(204);
+  }
+
   const luogo = await cercaLuogo(banca, leggiIp(req));
   const { error } = await banca.from("alvise_visite").insert({
     pagina,

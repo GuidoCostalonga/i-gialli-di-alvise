@@ -26,7 +26,7 @@
       record = Math.max(record, fatti);
       fumetto('emma', fatti >= 8 ? '«Fuori tempo. Però ' + fatti + ' passi: balli quasi come me.»' : '«Fuori tempo. La tua musica si è rotta al passo ' + sequenza.length + '.»');
       $('#record').textContent = 'Il tuo massimo: ' + record + (record === 1 ? ' passo' : ' passi');
-      $('#parti').textContent = 'Riprova'; $('#parti').hidden = false;
+      $('#parti').textContent = 'Riprova'; $('#parti').hidden = false; const invito = $('#invito'); if (invito) invito.hidden = false;
       return;
     }
     attivo = false; await accendi(i, 220); attivo = true;

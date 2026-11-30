@@ -8,8 +8,9 @@
     '/giochi/biscotti.html': 'Gioco: i biscotti', '/giochi/due-secondi.html': 'Gioco: due secondi', '/giochi/passo-di-emma.html': 'Gioco: il passo di Emma',
     '/giochi/che-bertolin-sei.html': 'Gioco: che Bertolin sei', '/libri/l-orologio-di-alexanderplatz/': 'L’orologio di Alexanderplatz',
     '/libri/le-transenne-del-louvre/': 'Le transenne del Louvre', '/libri/cinque-orologi-da-otto-euro/': 'Cinque orologi da otto euro',
-    '/genitori-e-insegnanti/': 'Genitori e insegnanti', '/glossario/': 'Glossario', '/grazie-aid/': 'Grazie ad AID', '/riservatezza/': 'Riservatezza',
+    '/genitori-e-insegnanti/': 'Genitori e insegnanti', '/glossario/': 'Glossario', '/grazie-aid/': 'Grazie ad AID', '/riservatezza/': 'Riservatezza', '/per-la-classe/': 'Per la classe',
   };
+  const NOMI_LIBRI = { 1: 'L’orologio di Alexanderplatz', 2: 'Le transenne del Louvre', 3: 'Cinque orologi da otto euro' };
   const NOMI_VOCI = { diretta: 'Diretta', telefono: 'Telefono', tablet: 'Tablet', computer: 'Computer' };
   const ERRORI = {
     401: 'Password errata.',
@@ -79,6 +80,10 @@
   function mostra(dati) {
     mostraNumeri($('numeri-ingressi'), dati.ingressi);
     mostraNumeri($('numeri-pagine'), dati.pagine_viste);
+    mostraNumeri($('numeri-clic'), dati.clic);
+    mostraElenco($('clic-libri'), dati.clic_libri, NOMI_LIBRI);
+    mostraElenco($('clic-pagine'), dati.clic_pagine, NOMI_PAGINE);
+    $('iscritti').textContent = numero(dati.iscritti_avviso);
     mostraGiorni(dati.giorni || []);
     mostraElenco($('provenienze'), dati.provenienze, NOMI_VOCI);
     mostraElenco($('dispositivi'), dati.dispositivi, NOMI_VOCI);
@@ -122,6 +127,30 @@
     $('ingresso').hidden = false;
     $('password').focus();
   }
+
+  // «Non contare le mie visite»: un segno su questo dispositivo che assets/visite.js rispetta.
+  const CHIAVE_ESCLUSIONE = 'alvise-non-contare';
+  const leggiEsclusione = () => { try { return localStorage.getItem(CHIAVE_ESCLUSIONE) === '1'; } catch (e) { return null; } };
+  function mostraEsclusione() {
+    const stato = leggiEsclusione();
+    if (stato === null) {
+      $('stato-conteggio').textContent = 'Questo programma di navigazione non permette di ricordare la scelta.';
+      $('non-contare').hidden = true;
+      return;
+    }
+    $('stato-conteggio').textContent = stato
+      ? 'Le visite fatte da questo telefono o computer NON vengono contate.'
+      : 'Le visite fatte da questo telefono o computer vengono contate.';
+    $('non-contare').textContent = stato ? 'Torna a contare le mie visite' : 'Non contare le mie visite';
+  }
+  $('non-contare').addEventListener('click', () => {
+    try {
+      if (leggiEsclusione()) localStorage.removeItem(CHIAVE_ESCLUSIONE);
+      else localStorage.setItem(CHIAVE_ESCLUSIONE, '1');
+    } catch (e) { /* mostraEsclusione segnala il problema */ }
+    mostraEsclusione();
+  });
+  mostraEsclusione();
 
   $('modulo').addEventListener('submit', async (evento) => {
     evento.preventDefault();
