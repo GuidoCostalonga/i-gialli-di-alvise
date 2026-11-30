@@ -98,3 +98,12 @@
 .invito-libro .bottone { margin: .3rem .3rem 0 0; }
 .invito-dopo { max-width: var(--largo); margin: 0 auto; padding: 0 1rem 2rem; }
 @media (max-width: 26rem) { .esito .invito-libro, .invito-libro { grid-template-columns: 5rem 1fr; gap: .9rem; } }
+
+/* Pulsante della musica dei giochi */
+.giochi-testa p.musica__riga { margin: .9rem 0 0; }
+.musica { display: inline-flex; align-items: center; gap: .45rem; background: none; border: 1px solid var(--china); border-radius: 2rem; padding: .3rem .95rem; font: inherit; font-size: 1rem; cursor: pointer; color: var(--china); }
+.musica::before { content: "♪"; font-size: 1.1rem; line-height: 1; color: var(--rosso); }
+.musica[aria-pressed="false"] { color: var(--grigio); border-style: dashed; }
+.musica[aria-pressed="false"]::before { color: var(--grigio); }
+.musica:hover { background: var(--china); color: #fff; }
+.musica:focus-visible { outline: 3px solid var(--rosso); outline-offset: 2px; }
