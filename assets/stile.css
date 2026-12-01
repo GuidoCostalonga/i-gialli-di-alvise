@@ -444,3 +444,4 @@ html.lf-carattere .volume__sotto, html.lf-carattere .scheda__dote, html.lf-carat
 .invito-libro .bottone { margin: .3rem .3rem 0 0; }
 @media (max-width: 26rem) { .esito .invito-libro, .invito-libro { grid-template-columns: 5rem 1fr; gap: .9rem; } }
 .viaggio .invito-libro { margin-left: 0; }
+.assaggio__altri { margin-top: .8rem !important; font-size: 1.1rem !important; }
