@@ -164,7 +164,12 @@
       if (!titolo || sez.dataset.lfPronto) return;
       sez.dataset.lfPronto = '1';
       const b = crea('button', { class: 'lf-ascolta', type: 'button' }, 'Ascolta');
-      b.addEventListener('click', (e) => { e.stopPropagation(); leggi(blocchiDi(sez)); });
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Chi chiede di ascoltare vuole tutto il capitolo: apre anche la parte dietro «Continua a leggere».
+        sez.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; });
+        leggi(blocchiDi(sez));
+      });
       const testa = titolo.closest('header');
       testa ? testa.append(b) : titolo.after(b);
     });

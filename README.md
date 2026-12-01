@@ -9,8 +9,9 @@ Sito statico su GitHub Pages, senza passaggi di compilazione: HTML, CSS e JavaSc
 | Percorso | Contenuto |
 |---|---|
 | `index.html` | Pagina iniziale: libri, famiglia Bertolin, primo capitolo, genitori e insegnanti, autore, avviso del quarto volume |
-| `libri/` | Una pagina per volume, con scheda (formati, prezzi, ISBN) e dati strutturati |
-| `giochi/` | Sei giochi; in fondo a ciascuno, l'invito al libro collegato |
+| `libri/` | Una pagina per volume, con scheda (formati, prezzi, ISBN), dati strutturati e, per i volumi 2 e 3, il primo capitolo completo |
+| `giochi/` | Undici giochi (anche mini misteri, indovinelli, quiz, mappe, differenze); in fondo a ciascuno, l'invito al libro collegato |
+| `in-viaggio/` | Berlino, Parigi e Vienna: mappe dei luoghi del caso (dati OpenStreetMap, ODbL), tavole accanto a foto con licenza libera, curiosità con fonte |
 | `per-la-classe/` | Materiali gratuiti in PDF: quaderno, versione ad alta leggibilità, guida per l'insegnante |
 | `genitori-e-insegnanti/`, `glossario/`, `grazie-aid/`, `riservatezza/` | Pagine di approfondimento |
 | `statistiche/` | Pagina riservata, protetta da password, con visite, clic verso Amazon e iscritti all'avviso |
