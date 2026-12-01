@@ -445,3 +445,9 @@ html.lf-carattere .volume__sotto, html.lf-carattere .scheda__dote, html.lf-carat
 @media (max-width: 26rem) { .esito .invito-libro, .invito-libro { grid-template-columns: 5rem 1fr; gap: .9rem; } }
 .viaggio .invito-libro { margin-left: 0; }
 .assaggio__altri { margin-top: .8rem !important; font-size: 1.1rem !important; }
+
+/* Pagina iniziale: riquadro In viaggio */
+.viaggi-casa__citta { list-style: none; padding: 0; margin: 0 auto; max-width: var(--largo); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.viaggi-casa__citta a { display: block; padding: 1rem 1.2rem; border: 2px solid var(--china); background: #fff; color: var(--china); text-decoration: none; box-shadow: 4px 4px 0 var(--china); font-size: 1.1rem; }
+.viaggi-casa__citta a:hover, .viaggi-casa__citta a:focus-visible { box-shadow: 6px 6px 0 var(--rosso); }
+.viaggi-casa__citta span { display: block; font-family: var(--titolo); text-transform: uppercase; font-size: 1.3rem; color: var(--rosso); }

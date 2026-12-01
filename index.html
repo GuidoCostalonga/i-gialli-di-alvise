@@ -211,6 +211,7 @@
 <link rel="apple-touch-icon" href="assets/icone/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/crimson-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/copertina-2-transenne-louvre.avif" as="image" type="image/avif" fetchpriority="high">
 <link rel="stylesheet" href="assets/stile.css">
 </head>
 <body>
@@ -257,7 +258,7 @@
       <p class="mano apertura__nota">Tre città, tre casi, un taccuino che si riempie.</p>
     </div>
     <div class="apertura__copertine" aria-hidden="true">
-      <picture><source srcset="assets/img/copertina-2-transenne-louvre.avif" type="image/avif"><img src="assets/img/copertina-2-transenne-louvre.webp" alt="" width="680" height="1020"></picture>
+      <picture><source srcset="assets/img/copertina-2-transenne-louvre.avif" type="image/avif"><img src="assets/img/copertina-2-transenne-louvre.webp" alt="" width="680" height="1020" fetchpriority="high"></picture>
       <picture><source srcset="assets/img/copertina-1-orologio-alexanderplatz.avif" type="image/avif"><img src="assets/img/copertina-1-orologio-alexanderplatz.webp" alt="" width="680" height="1020" fetchpriority="high"></picture>
       <picture><source srcset="assets/img/copertina-3-cinque-orologi.avif" type="image/avif"><img src="assets/img/copertina-3-cinque-orologi.webp" alt="" width="680" height="1020"></picture>
     </div>
@@ -520,6 +521,19 @@
       </div>
       <p class="capitolo__fine"><a class="bottone" href="https://www.amazon.it/dp/B0HSG5WNST" rel="noopener">Il seguito è nel libro</a></p>
     </article>
+  </section>
+
+  <section class="sezione sezione--carta viaggi-casa" id="in-viaggio">
+    <header class="sezione__testa">
+      <p class="occhiello">In viaggio con i Bertolin</p>
+      <h2>Tre città, tre casi veri da visitare</h2>
+      <p>Alexanderplatz, il Louvre, il primo distretto di Vienna: per ogni libro una mappa dei luoghi del caso, le tavole accanto alle foto vere e curiosità da taccuino. Senza svelare il colpevole.</p>
+    </header>
+    <ul class="viaggi-casa__citta">
+      <li><a href="in-viaggio/berlino/"><span>Berlino</span> L’orologio di Alexanderplatz</a></li>
+      <li><a href="in-viaggio/parigi/"><span>Parigi</span> Le transenne del Louvre</a></li>
+      <li><a href="in-viaggio/vienna/"><span>Vienna</span> Cinque orologi da otto euro</a></li>
+    </ul>
   </section>
 
   <section class="sezione invito" id="giochi">
