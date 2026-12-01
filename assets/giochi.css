@@ -107,3 +107,38 @@
 .musica[aria-pressed="false"]::before { color: var(--grigio); }
 .musica:hover { background: var(--china); color: #fff; }
 .musica:focus-visible { outline: 3px solid var(--rosso); outline-offset: 2px; }
+
+/* Nuovi giochi: risposte a scelta, mappe, differenze, mini misteri */
+.domanda#testo { font-family: var(--testo); font-weight: 600; font-size: clamp(1.25rem, 2.8vw, 1.6rem); line-height: 1.4; }
+.scelte { display: grid; gap: .7rem; margin-top: 1rem; }
+.scelta { text-align: left; background: #fff; border: 1px solid var(--china); padding: .85rem 1.1rem; font: inherit; font-size: 1.15rem; cursor: pointer; color: var(--china); transition: box-shadow .12s, transform .12s; }
+.scelta:hover:not(:disabled) { box-shadow: 4px 4px 0 var(--rosso); }
+.scelta:focus-visible { outline: 3px solid var(--rosso); outline-offset: 2px; }
+.scelta:disabled { cursor: default; }
+.scelta.scelto { box-shadow: 0 0 0 3px var(--rosso); }
+.scelta.giusta { background: var(--china); color: #fff; border-color: var(--china); }
+.scelta.sbagliata { text-decoration: line-through; color: var(--grigio); border-style: dashed; }
+.scelte--nomi { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+.scelte--nomi .scelta { font-family: var(--titolo); text-transform: uppercase; font-size: .9rem; text-align: center; }
+.spiega { margin: 1rem 0 0; padding: .8rem 1rem; border-left: 4px solid var(--rosso); background: var(--carta-scura); font-size: 1.1rem; }
+.curiosita { margin: .6rem 0 0; padding-left: 1.2rem; font-size: 1.05rem; }
+.curiosita li { margin-bottom: .4rem; }
+.pannello h3.sotto { font-family: var(--titolo); font-size: 1rem; text-transform: uppercase; margin: .4rem 0 .8rem; display: flex; gap: .8rem; align-items: baseline; flex-wrap: wrap; }
+
+.mappa { margin: .8rem 0 1rem; border: 1px solid var(--china); background: #fff; }
+.mappa__tela { display: block; width: 100%; height: auto; }
+.mappa__punto { cursor: pointer; outline: none; }
+.mappa__pallino { fill: var(--china); stroke: #fff; stroke-width: 3; transition: fill .15s; }
+.mappa__punto:hover .mappa__pallino, .mappa__punto:focus-visible .mappa__pallino { fill: var(--rosso); }
+.mappa__punto--fatto .mappa__pallino { fill: var(--rosso); }
+.mappa__etichetta { font-family: var(--titolo); font-size: 22px; text-transform: uppercase; fill: var(--china); paint-order: stroke; stroke: #fbfaf6; stroke-width: 6px; stroke-linejoin: round; }
+
+.differenze { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .8rem 0; }
+@media (max-width: 46rem) { .differenze { grid-template-columns: 1fr; } }
+.differenze__tavola { position: relative; border: 1px solid var(--china); cursor: crosshair; line-height: 0; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.differenze__tavola img { width: 100%; height: auto; display: block; }
+.cerchio { position: absolute; transform: translate(-50%, -50%); border: 3px solid var(--rosso); border-radius: 50%; box-shadow: 0 0 0 2px #fff; pointer-events: none; animation: cerchio .35s ease-out; }
+@keyframes cerchio { from { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cerchio { animation: none; } }
+/* Nelle mappe e nelle differenze serve tutto lo schermo: il fumetto non resta fisso in alto */
+.gioco--libero > .pannello:first-child { position: static; }

@@ -6,7 +6,7 @@
   const NOMI_PAGINE = {
     '/': 'Pagina iniziale', '/giochi/': 'I giochi', '/giochi/valigie.html': 'Gioco: le valigie', '/giochi/pouff.html': 'Gioco: Pouff',
     '/giochi/biscotti.html': 'Gioco: i biscotti', '/giochi/due-secondi.html': 'Gioco: due secondi', '/giochi/passo-di-emma.html': 'Gioco: il passo di Emma',
-    '/giochi/che-bertolin-sei.html': 'Gioco: che Bertolin sei', '/libri/l-orologio-di-alexanderplatz/': 'L’orologio di Alexanderplatz',
+    '/giochi/che-bertolin-sei.html': 'Gioco: che Bertolin sei', '/giochi/misteri.html': 'Gioco: mini misteri', '/giochi/indovinelli.html': 'Gioco: indovinelli', '/giochi/quiz-famiglia.html': 'Gioco: quiz sulla famiglia', '/giochi/mappe.html': 'Gioco: mappe', '/giochi/differenze.html': 'Gioco: cerca le differenze', '/libri/l-orologio-di-alexanderplatz/': 'L’orologio di Alexanderplatz',
     '/libri/le-transenne-del-louvre/': 'Le transenne del Louvre', '/libri/cinque-orologi-da-otto-euro/': 'Cinque orologi da otto euro',
     '/genitori-e-insegnanti/': 'Genitori e insegnanti', '/glossario/': 'Glossario', '/grazie-aid/': 'Grazie ad AID', '/riservatezza/': 'Riservatezza', '/per-la-classe/': 'Per la classe',
   };

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini misteri · I gialli di Alvise</title>
+<meta name="description" content="Mini misteri dei Gialli di Alvise: tre piccoli casi che si risolvono solo mettendo insieme gli indizi di tutta la famiglia Bertolin.">
+<link rel="canonical" href="https://igiallidialvise.it/giochi/misteri.html">
+<meta property="og:title" content="Mini misteri · I gialli di Alvise">
+<meta property="og:description" content="Mini misteri dei Gialli di Alvise: tre piccoli casi che si risolvono solo mettendo insieme gli indizi di tutta la famiglia Bertolin.">
+<meta property="og:image" content="https://igiallidialvise.it/assets/img/condivisione/gioco-misteri.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mini misteri, un gioco dei Gialli di Alvise">
+<meta property="og:url" content="https://igiallidialvise.it/giochi/misteri.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="I gialli di Alvise">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "I gialli di Alvise", "item": "https://igiallidialvise.it/"}, {"@type": "ListItem", "position": 2, "name": "Giochi", "item": "https://igiallidialvise.it/giochi/"}, {"@type": "ListItem", "position": 3, "name": "Mini misteri", "item": "https://igiallidialvise.it/giochi/misteri.html"}]}</script>
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icone/icona-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icone/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/stile.css">
+<link rel="stylesheet" href="../assets/giochi.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <a class="testata__marchio" href="../">I gialli di <span>Alvise</span></a>
+  <div class="testata__mobile">
+    <a class="testata__giochi" href="../giochi/">Giochi</a>
+    <details class="tendina">
+      <summary><span class="tendina__righe" aria-hidden="true"></span>Menu</summary>
+      <nav aria-label="Sezioni e pagine del sito">
+      <ul>
+        <li><a href="../#volumi">I libri</a></li>
+        <li class="sotto"><a href="../libri/l-orologio-di-alexanderplatz/">L’orologio di Alexanderplatz</a></li>
+        <li class="sotto"><a href="../libri/le-transenne-del-louvre/">Le transenne del Louvre</a></li>
+        <li class="sotto"><a href="../libri/cinque-orologi-da-otto-euro/">Cinque orologi da otto euro</a></li>
+        <li><a href="../#famiglia">La famiglia Bertolin</a></li>
+        <li><a href="../#assaggio">Il primo capitolo</a></li>
+        <li><a href="../genitori-e-insegnanti/">Genitori e insegnanti</a></li>
+        <li><a href="../per-la-classe/">Per la classe</a></li>
+        <li><a href="../#origine">Come è nata la serie</a></li>
+        <li><a href="../#autore">L’autore</a></li>
+        <li><a href="../glossario/">Glossario</a></li>
+        <li><a href="../grazie-aid/">Grazie ad AID</a></li>
+      </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="contenuto">
+  <div class="giochi-testa">
+    <a class="indietro" href="./">Tutti i giochi</a>
+    <p class="occhiello">Tre casi</p>
+    <h1>Mini <span class="rosso">misteri</span></h1>
+    <p id="regole">Ogni personaggio ha visto una cosa sola, e da sola non basta. Ascoltali tutti, guarda il taccuino di Alvise e scegli la soluzione. Se sbagli, Elisa ti dice perché.</p>
+    <p><button class="ascolta" type="button" data-ascolta="#regole">Ascolta le regole</button></p>
+  </div>
+  <div class="gioco">
+    <div class="pannello"><div class="fumetto" id="fumetto" aria-live="polite"></div>
+      <p style="margin:.6rem 0 0"><button class="ascolta" type="button" data-ascolta="fumetto">Ascolta</button></p></div>
+    <div class="pannello"><h2 id="titolo-caso"></h2><h3 class="sotto">Chi vuoi sentire? <span class="conta" id="conta"></span></h3><div class="persone" id="testimoni"></div></div>
+    <div class="pannello"><h2>Il taccuino di Alvise</h2><div class="colonne3">
+      <div><h3>Quello che so</h3><ul id="so"></ul></div>
+      <div><h3>Quello che penso</h3><p id="penso">…</p></div>
+      <div><h3>Quello che posso provare</h3><ul id="provo"></ul></div></div></div>
+    <div class="pannello" id="soluzione" hidden><h2>Qual è la soluzione?</h2><div class="scelte" id="scelte"></div>
+      <p id="esito-caso" hidden><button class="bottone tasto" id="prossimo" type="button">Prossimo caso</button></p></div>
+    <div class="pannello esito" id="fine" hidden><h2>Tre casi chiusi</h2><aside class="invito-libro" aria-label="Il libro collegato a questo gioco">
+        <picture><source type="image/avif" srcset="../assets/img/copertina-3-cinque-orologi.avif"><img src="../assets/img/copertina-3-cinque-orologi.webp" alt="Copertina di Cinque orologi da otto euro" width="120" height="180" loading="lazy"></picture>
+        <div>
+          <p class="invito-libro__titolo">Ti piace mettere insieme gli indizi?</p>
+          <p>Nei libri funziona proprio così: ognuno in famiglia vede una cosa diversa. A Vienna gli indizi sono cinque orologi gialli da otto euro.</p>
+          <p class="invito-libro__libro">«Cinque orologi da otto euro», volume 3 dei Gialli di Alvise.</p>
+          <p><a class="bottone" href="../libri/cinque-orologi-da-otto-euro/">Scopri il libro</a> <a class="bottone bottone--chiaro" href="https://www.amazon.it/dp/B0HSRVP82C" rel="noopener">Acquista su Amazon</a></p>
+        </div>
+      </aside>
+      <p><button class="bottone bottone--chiaro tasto" id="ancora" type="button">Rigioca</button> <a class="bottone" href="./">Altri giochi</a></p></div>
+  </div>
+</main>
+<footer class="piede">
+  <p class="piede__marchio">I gialli di <span>Alvise</span></p>
+  <p>© 2026 Guido Costalonga. Tutti i diritti riservati. Disegni realizzati con strumenti di intelligenza artificiale.</p>
+  <p>I giochi funzionano sul tuo dispositivo: non salvano punteggi in rete.</p>
+  <p>Questo sito conta le visite in forma anonima, senza cookie. <a href="../riservatezza/">Come funziona</a>.</p>
+</footer>
+<script src="../assets/giochi/comune.js"></script>
+<script src="../assets/giochi/misteri.js"></script>
+<script src="../assets/lettura.js" defer></script>
+<script src="../assets/visite.js" defer></script>
+</body>
+</html>
