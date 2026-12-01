@@ -8,7 +8,7 @@
     '/giochi/biscotti.html': 'Gioco: i biscotti', '/giochi/due-secondi.html': 'Gioco: due secondi', '/giochi/passo-di-emma.html': 'Gioco: il passo di Emma',
     '/giochi/che-bertolin-sei.html': 'Gioco: che Bertolin sei', '/giochi/misteri.html': 'Gioco: mini misteri', '/giochi/indovinelli.html': 'Gioco: indovinelli', '/giochi/quiz-famiglia.html': 'Gioco: quiz sulla famiglia', '/giochi/mappe.html': 'Gioco: mappe', '/giochi/differenze.html': 'Gioco: cerca le differenze', '/libri/l-orologio-di-alexanderplatz/': 'L’orologio di Alexanderplatz',
     '/libri/le-transenne-del-louvre/': 'Le transenne del Louvre', '/libri/cinque-orologi-da-otto-euro/': 'Cinque orologi da otto euro',
-    '/genitori-e-insegnanti/': 'Genitori e insegnanti', '/glossario/': 'Glossario', '/grazie-aid/': 'Grazie ad AID', '/riservatezza/': 'Riservatezza', '/per-la-classe/': 'Per la classe',
+    '/genitori-e-insegnanti/': 'Genitori e insegnanti', '/glossario/': 'Glossario', '/grazie-aid/': 'Grazie ad AID', '/riservatezza/': 'Riservatezza', '/per-la-classe/': 'Per la classe', '/in-viaggio/': 'In viaggio', '/in-viaggio/berlino/': 'In viaggio: Berlino', '/in-viaggio/parigi/': 'In viaggio: Parigi', '/in-viaggio/vienna/': 'In viaggio: Vienna',
   };
   const NOMI_LIBRI = { 1: 'L’orologio di Alexanderplatz', 2: 'Le transenne del Louvre', 3: 'Cinque orologi da otto euro' };
   const NOMI_VOCI = { diretta: 'Diretta', telefono: 'Telefono', tablet: 'Tablet', computer: 'Computer' };

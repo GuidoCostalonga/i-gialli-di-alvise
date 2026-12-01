@@ -405,3 +405,42 @@ html.lf-carattere .volume__sotto, html.lf-carattere .scheda__dote, html.lf-carat
 .classe__file span { color: var(--grigio); font-size: .95rem; }
 .classe__nota { margin-top: 1.4rem; max-width: 44rem; }
 @media (max-width: 30rem) { .classe__volume { grid-template-columns: 6rem 1fr; gap: 1rem; } }
+
+/* Pagine «In viaggio» */
+.viaggio .dentro { max-width: var(--largo); margin: 0 auto; }
+.viaggio h2 { margin-bottom: .6rem; }
+.viaggio__nota { color: var(--grigio); max-width: 44rem; }
+.viaggio__mappa { margin: 1.2rem 0 1.6rem; border: 1px solid var(--china); box-shadow: 6px 6px 0 var(--china); background: #fff; }
+.viaggio__mappa img { width: 100%; height: auto; display: block; }
+.viaggio__punti { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; max-width: 46rem; }
+.viaggio__punti li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .9rem; align-items: start; }
+.viaggio__num { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--rosso); color: #fff; font-family: var(--titolo); font-size: 1.05rem; }
+.viaggio__num--fuori { background: var(--china); }
+.viaggio__luogo { font-family: var(--titolo); text-transform: uppercase; font-size: 1.05rem; margin: .15rem 0 .3rem; }
+.viaggio__luogo span { font-family: var(--testo); text-transform: none; font-size: 1rem; color: var(--grigio); font-weight: 400; margin-left: .3rem; }
+.viaggio__punti p { margin: 0 0 .4rem; }
+.viaggio__punti blockquote { margin: .4rem 0 0; padding-left: .9rem; border-left: 3px solid var(--rosso); font-style: italic; color: #3b3833; }
+.viaggio__sotto { font-family: var(--titolo); text-transform: uppercase; font-size: 1rem; margin: 2rem 0 1rem; color: var(--rosso-scuro); }
+.viaggio__confronto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.4rem; margin: 1rem 0 1.2rem; align-items: start; }
+.viaggio__confronto figure { margin: 0; }
+.viaggio__confronto img { width: 100%; height: auto; display: block; border: 1px solid var(--china); background: #fff; }
+.viaggio__confronto figcaption { font-family: var(--mano); font-size: 1.6rem; color: var(--rosso); margin-top: .3rem; }
+.viaggio__fonte { font-size: .95rem; color: var(--grigio); }
+.viaggio__fonte a { color: var(--rosso-scuro); }
+.viaggio__curiosita { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.2rem; }
+.viaggio__curiosita li { border-top: 3px solid var(--china); padding-top: .7rem; }
+.viaggio__curiosita p { margin: 0 0 .5rem; }
+.viaggio__taccuino { max-width: 44rem; padding-left: 1.3rem; }
+.viaggio__taccuino li { margin-bottom: .7rem; }
+.viaggio__altri { margin-top: 1.4rem; }
+.viaggi-vetrina img { width: 100% !important; height: 10rem !important; border-radius: 0 !important; object-fit: cover !important; }
+
+/* Invito al libro collegato: in fondo ai giochi e alle pagine dei viaggi */
+.esito .invito-libro, .invito-libro { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.2rem; align-items: start; text-align: left; max-width: 38rem; margin: 1.6rem auto 1.4rem; padding: 1.1rem; background: var(--carta-scura); border-left: 4px solid var(--rosso); }
+.esito .invito-libro img, .invito-libro img { width: 100%; height: auto; border-radius: 0; border: 1px solid var(--china); box-shadow: 4px 4px 0 var(--china); margin: 0; background: #fff; }
+.esito .invito-libro p, .invito-libro p { margin: 0 0 .6rem; max-width: none; font-size: 1.08rem; }
+.invito-libro__titolo { font-family: var(--titolo); text-transform: uppercase; letter-spacing: .02em; font-size: 1rem !important; color: var(--rosso-scuro); }
+.invito-libro__libro { font-style: italic; color: var(--grigio); }
+.invito-libro .bottone { margin: .3rem .3rem 0 0; }
+@media (max-width: 26rem) { .esito .invito-libro, .invito-libro { grid-template-columns: 5rem 1fr; gap: .9rem; } }
+.viaggio .invito-libro { margin-left: 0; }
