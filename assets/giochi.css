@@ -135,3 +135,4 @@
 @media (prefers-reduced-motion: reduce) { .cerchio { animation: none; } }
 /* Nelle mappe e nelle differenze serve tutto lo schermo: il fumetto non resta fisso in alto */
 .gioco--libero > .pannello:first-child { position: static; }
+.giochi-testa p.allena { font-size: 1.05rem; color: var(--grigio); border-left: 3px solid var(--rosso); padding-left: .8rem; margin-top: .8rem; }
