@@ -4,6 +4,8 @@
 // L'indirizzo IP serve solo per la ricerca del luogo e poi viene dimenticato.
 // Con il campo «c» (1, 2 o 3) registra invece un clic su «Acquista su Amazon» per quel volume:
 // solo libro, pagina e tipo di dispositivo.
+// Con il campo «s» (facebook, instagram o tiktok) registra un clic verso la pagina social della serie,
+// con gli stessi tre dati.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const ORIGINE = "https://igiallidialvise.it";
@@ -17,6 +19,7 @@ const CORS = {
 const AUTOMI = /bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|monitor|facebookexternalhit|whatsapp|curl|wget|python|node-fetch|axios/i;
 const PAGINA_VALIDA = /^\/[a-z0-9\-._/]{0,199}$/i;
 
+const RETI = ["facebook", "instagram", "tiktok"];
 const IP_VALIDO = /^[0-9a-f:.]{3,45}$/i;
 
 const risposta = (stato: number) => new Response(null, { status: stato, headers: CORS });
@@ -68,7 +71,7 @@ Deno.serve(async (req: Request) => {
   const navigatore = req.headers.get("user-agent") ?? "";
   if (!navigatore || AUTOMI.test(navigatore)) return risposta(204);
 
-  let dati: { p?: unknown; r?: unknown; c?: unknown };
+  let dati: { p?: unknown; r?: unknown; c?: unknown; s?: unknown };
   try {
     const testo = await req.text();
     if (testo.length > 2000) return risposta(413);
@@ -82,6 +85,16 @@ Deno.serve(async (req: Request) => {
   const banca = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
+  if (dati.s !== undefined) {
+    const rete = typeof dati.s === "string" ? dati.s : "";
+    if (!RETI.includes(rete)) return risposta(400);
+    const clic = await banca.from("alvise_social").insert({ pagina, rete, dispositivo: leggiDispositivo(navigatore) });
+    if (clic.error) {
+      console.error("alvise-visita: clic social non registrato:", clic.error.message);
+      return risposta(500);
+    }
+    return risposta(204);
+  }
   if (dati.c !== undefined) {
     const libro = Number(dati.c);
     if (![1, 2, 3].includes(libro)) return risposta(400);

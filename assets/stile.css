@@ -451,3 +451,15 @@ html.lf-carattere .volume__sotto, html.lf-carattere .scheda__dote, html.lf-carat
 .viaggi-casa__citta a { display: block; padding: 1rem 1.2rem; border: 2px solid var(--china); background: #fff; color: var(--china); text-decoration: none; box-shadow: 4px 4px 0 var(--china); font-size: 1.1rem; }
 .viaggi-casa__citta a:hover, .viaggi-casa__citta a:focus-visible { box-shadow: 6px 6px 0 var(--rosso); }
 .viaggi-casa__citta span { display: block; font-family: var(--titolo); text-transform: uppercase; font-size: 1.3rem; color: var(--rosso); }
+
+/* Collegamenti ai profili social: icone disegnate qui, nessuno script esterno. */
+.social { display: inline-flex; align-items: center; gap: .4rem; margin-right: 1.1rem; padding: .35rem 0; text-decoration: none; font-weight: 600; }
+.social svg { flex: none; }
+.social:hover span, .social:focus-visible span { text-decoration: underline; text-underline-offset: .18em; }
+.social:focus-visible { outline: 3px solid var(--rosso); outline-offset: 3px; }
+.piede__social { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .2rem; margin: 1.2rem 0 1.4rem !important; }
+.piede__social-titolo { font-family: var(--titolo); text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; color: #ff8a7d; margin-right: 1rem; }
+.piede .social { color: #fff; }
+.piede .social:hover { color: #ff8a7d; }
+.avviso__social { margin-top: 1rem; font-size: 1rem; color: #cfcabe; }
+@media (max-width: 30rem) { .piede__social-titolo { flex-basis: 100%; margin-bottom: .2rem; } }

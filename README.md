@@ -14,15 +14,16 @@ Sito statico su GitHub Pages, senza passaggi di compilazione: HTML, CSS e JavaSc
 | `in-viaggio/` | Berlino, Parigi e Vienna: mappe dei luoghi del caso (dati OpenStreetMap, ODbL), tavole accanto a foto con licenza libera, curiosità con fonte |
 | `per-la-classe/` | Materiali gratuiti in PDF: quaderno, versione ad alta leggibilità, guida per l'insegnante |
 | `genitori-e-insegnanti/`, `glossario/`, `grazie-aid/`, `riservatezza/` | Pagine di approfondimento |
-| `statistiche/` | Pagina riservata, protetta da password, con visite, clic verso Amazon e iscritti all'avviso |
+| `statistiche/` | Pagina riservata, protetta da password, con visite, clic verso Amazon e verso i social, iscritti all'avviso |
 | `assets/` | Stile, caratteri serviti dal sito stesso, immagini (`img/condivisione/` per le anteprime dei social), script |
 | `supabase/` | Migrazioni e funzioni di servizio del contatore, dei clic e dell'avviso |
 | `scripts/carica-geo.py` | Aggiornamento della banca dati di localizzazione DB-IP |
+| Piè di pagina | Collegamenti a Facebook, Instagram e TikTok della serie, con icone disegnate nel sito (nessuno script esterno) |
 | `CNAME` | Dominio personalizzato per GitHub Pages |
 
 Il sito non usa cookie né servizi di statistica di terzi. Conta le visite in forma anonima
 (pagina, giorno, sito di provenienza, tipo di dispositivo, luogo approssimativo ricavato
-con la banca dati libera DB-IP caricata su Supabase, senza salvare l'indirizzo IP) con le funzioni di servizio su Supabase (`alvise-visita` per visite e clic verso Amazon, `alvise-avviso` per l'avviso del quarto volume, `alvise-statistiche` per la pagina riservata):
+con la banca dati libera DB-IP caricata su Supabase, senza salvare l'indirizzo IP) con le funzioni di servizio su Supabase (`alvise-visita` per visite e clic verso Amazon e verso i social, `alvise-avviso` per l'avviso del quarto volume, `alvise-statistiche` per la pagina riservata):
 il codice sta in `supabase/`, la spiegazione per i lettori in `riservatezza/`.
 La pagina `statistiche/` mostra i numeri ed è protetta da una password custodita nel segreto
 `STATISTICHE_PASSWORD` del progetto Supabase, mai nel codice.

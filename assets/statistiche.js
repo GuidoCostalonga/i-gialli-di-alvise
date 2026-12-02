@@ -11,6 +11,7 @@
     '/genitori-e-insegnanti/': 'Genitori e insegnanti', '/glossario/': 'Glossario', '/grazie-aid/': 'Grazie ad AID', '/riservatezza/': 'Riservatezza', '/per-la-classe/': 'Per la classe', '/in-viaggio/': 'In viaggio', '/in-viaggio/berlino/': 'In viaggio: Berlino', '/in-viaggio/parigi/': 'In viaggio: Parigi', '/in-viaggio/vienna/': 'In viaggio: Vienna',
   };
   const NOMI_LIBRI = { 1: 'L’orologio di Alexanderplatz', 2: 'Le transenne del Louvre', 3: 'Cinque orologi da otto euro' };
+  const NOMI_RETI = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok' };
   const NOMI_VOCI = { diretta: 'Diretta', telefono: 'Telefono', tablet: 'Tablet', computer: 'Computer' };
   const ERRORI = {
     401: 'Password errata.',
@@ -83,6 +84,8 @@
     mostraNumeri($('numeri-clic'), dati.clic);
     mostraElenco($('clic-libri'), dati.clic_libri, NOMI_LIBRI);
     mostraElenco($('clic-pagine'), dati.clic_pagine, NOMI_PAGINE);
+    mostraNumeri($('numeri-social'), dati.social);
+    mostraElenco($('social-reti'), dati.social_reti, NOMI_RETI);
     $('iscritti').textContent = numero(dati.iscritti_avviso);
     mostraGiorni(dati.giorni || []);
     mostraElenco($('provenienze'), dati.provenienze, NOMI_VOCI);
