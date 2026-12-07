@@ -463,3 +463,28 @@ html.lf-carattere .volume__sotto, html.lf-carattere .scheda__dote, html.lf-carat
 .piede .social:hover { color: #ff8a7d; }
 .avviso__social { margin-top: 1rem; font-size: 1rem; color: #cfcabe; }
 @media (max-width: 30rem) { .piede__social-titolo { flex-basis: 100%; margin-bottom: .2rem; } }
+
+/* Leggio, carattere ad alta leggibilità dei libri (SIL Open Font License 1.1) */
+@font-face { font-family: "Leggio"; src: url("fonts/leggio-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Leggio"; src: url("fonts/leggio-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Leggio"; src: url("fonts/leggio-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Leggio"; src: url("fonts/leggio-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+.leggio { font-family: "Leggio", Verdana, sans-serif; text-align: left; hyphens: manual; }
+.lettere { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; }
+.lettere li { background: var(--carta); border: 1px solid var(--china); box-shadow: 5px 5px 0 var(--china); padding: 1.3rem 1.4rem 1.2rem; }
+.lettere__segni { font-family: "Leggio", Verdana, sans-serif; white-space: nowrap; font-size: clamp(2.2rem, 5vw, 2.7rem); line-height: 1.1; letter-spacing: .08em; margin: 0 0 .2rem; color: var(--china); }
+.lettere__segni span { color: var(--rosso); }
+.lettere__confronto { font-size: 1rem; color: var(--grigio); margin: 0 0 .8rem; }
+.lettere__confronto b { font-family: var(--testo); font-weight: 400; font-size: 1.35rem; color: var(--china); letter-spacing: .06em; }
+.lettere li p:last-child { margin-bottom: 0; }
+.campione { margin-top: 1.5rem; margin-bottom: 1.5rem; font-family: "Leggio", Verdana, sans-serif; font-size: 1.2rem; line-height: 1.55; max-width: 40rem; text-align: left; hyphens: manual; background: #fbf7ec; border: 1px solid var(--filetto); padding: 1.2rem 1.4rem; }
+.novita { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem 2rem; align-items: center; }
+.novita__segni { font-family: "Leggio", Verdana, sans-serif; font-size: clamp(3rem, 9vw, 4.6rem); line-height: 1; letter-spacing: .06em; margin: 0; }
+.novita__segni span { color: var(--rosso); }
+@media (max-width: 40rem) { .novita { grid-template-columns: 1fr; } }
+html.lf-carattere .leggio, html.lf-carattere .campione { margin-top: 1.5rem; margin-bottom: 1.5rem; font-family: "Leggio", Verdana, sans-serif; }
+/* Lettura facilitata con Leggio: il carattere dei libri, meno largo di OpenDyslexic */
+html.lf-carattere.lf-leggio { --testo: "Leggio", Verdana, sans-serif; --mano: "Leggio", Verdana, sans-serif; }
+html.lf-carattere.lf-leggio body { font-size: 1.0625rem; line-height: 1.6; }
+.lf-riga--carattere { margin: -.2rem 0 .7rem 3.4rem; }
+.lf-riga--carattere .lf-piccolo:first-child { font-family: "Leggio", Verdana, sans-serif; }

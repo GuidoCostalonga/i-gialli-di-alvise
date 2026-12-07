@@ -12,6 +12,7 @@ Sito statico su GitHub Pages, senza passaggi di compilazione: HTML, CSS e JavaSc
 | `libri/` | Una pagina per volume, con scheda (formati, prezzi, ISBN), dati strutturati e, per i volumi 2 e 3, il primo capitolo completo |
 | `giochi/` | Undici giochi (anche mini misteri, indovinelli, quiz, mappe, differenze); in fondo a ciascuno, l'invito al libro collegato |
 | `in-viaggio/` | Berlino, Parigi e Vienna: mappe dei luoghi del caso (dati OpenStreetMap, ODbL), tavole accanto a foto con licenza libera, curiosità con fonte |
+| `leggio/` | Leggio, il carattere ad alta leggibilità dei libri: presentazione e pacchetto da scaricare (`Leggio-1.000.zip`, licenza SIL Open Font License 1.1). Leggio è anche il carattere predefinito della lettura facilitata, accanto a OpenDyslexic |
 | `per-la-classe/` | Materiali gratuiti in PDF: quaderno, versione ad alta leggibilità, guida per l'insegnante |
 | `genitori-e-insegnanti/`, `glossario/`, `grazie-aid/`, `riservatezza/` | Pagine di approfondimento |
 | `statistiche/` | Pagina riservata, protetta da password, con visite, clic verso Amazon e verso i social, iscritti all'avviso |

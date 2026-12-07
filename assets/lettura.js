@@ -1,4 +1,4 @@
-// Lettura facilitata: righello di lettura e sintesi vocale. Tutto resta sul dispositivo.
+// Lettura facilitata: carattere ad alta leggibilità (Leggio o OpenDyslexic), righello di lettura e sintesi vocale. Tutto resta sul dispositivo.
 (() => {
   const crea = (tag, attr = {}, testo) => {
     const e = document.createElement(tag);
@@ -31,7 +31,11 @@
     return b;
   };
   const bRighello = interruttore('Righello di lettura', 'Una fascia chiara segue il dito o il mouse e scurisce il resto.');
-  const bCarattere = interruttore('Carattere ad alta leggibilità', 'Cambia i testi in OpenDyslexic, con righe più distanziate e senza corsivi.');
+  const bCarattere = interruttore('Carattere ad alta leggibilità', 'Righe più distanziate e senza corsivi. Scegli qui sotto il carattere.');
+  const rigaCarattere = crea('div', { class: 'lf-riga lf-riga--carattere', role: 'group', 'aria-label': 'Quale carattere' });
+  const bLeggio = crea('button', { class: 'lf-piccolo', type: 'button', 'aria-pressed': 'false', title: 'Il carattere con cui sono impaginati i libri' }, 'Leggio');
+  const bOpen = crea('button', { class: 'lf-piccolo', type: 'button', 'aria-pressed': 'false' }, 'OpenDyslexic');
+  rigaCarattere.append(bLeggio, bOpen);
   const bVoce = interruttore('Voce che legge', 'Tocca un testo per ascoltarlo, oppure usa «Ascolta» accanto ai titoli.');
   const riga = crea('div', { class: 'lf-riga' });
   const bLento = crea('button', { class: 'lf-piccolo', type: 'button', 'aria-pressed': 'false' }, 'Voce più lenta');
@@ -39,7 +43,7 @@
   const bAlto = crea('button', { class: 'lf-piccolo', type: 'button', 'aria-pressed': 'false' }, 'Righello più alto');
   riga.append(bAlto, bLento, bFerma);
   const avviso = crea('p', { class: 'lf-avviso', role: 'status' });
-  pannello.append(crea('p', { class: 'lf-titolo' }, 'Lettura facilitata'), bCarattere, bRighello, bVoce, riga, avviso);
+  pannello.append(crea('p', { class: 'lf-titolo' }, 'Lettura facilitata'), bCarattere, rigaCarattere, bRighello, bVoce, riga, avviso);
   document.body.append(apri, pannello);
   apri.addEventListener('click', () => {
     const aperto = pannello.hasAttribute('hidden');
@@ -53,15 +57,28 @@
   });
 
   // ---------- carattere ad alta leggibilità ----------
-  let carattere = false;
+  // Leggio è il carattere dei libri ed è la scelta predefinita; OpenDyslexic resta disponibile.
+  let carattere = false, tipo = memoria.leggi('carattere-tipo') === 'opendyslexic' ? 'opendyslexic' : 'leggio';
   const impostaCarattere = (acceso) => {
     carattere = acceso;
     bCarattere.setAttribute('aria-pressed', String(acceso));
     document.documentElement.classList.toggle('lf-carattere', acceso);
+    document.documentElement.classList.toggle('lf-leggio', acceso && tipo === 'leggio');
+    bLeggio.setAttribute('aria-pressed', String(acceso && tipo === 'leggio'));
+    bOpen.setAttribute('aria-pressed', String(acceso && tipo === 'opendyslexic'));
     memoria.scrivi('carattere', acceso ? '1' : '0');
     if (righello) disegna();
   };
+  const scegliTipo = (nuovo) => {
+    // Un secondo tocco sul carattere già attivo lo spegne.
+    if (carattere && tipo === nuovo) { impostaCarattere(false); return; }
+    tipo = nuovo;
+    memoria.scrivi('carattere-tipo', nuovo);
+    impostaCarattere(true);
+  };
   bCarattere.addEventListener('click', () => impostaCarattere(!carattere));
+  bLeggio.addEventListener('click', () => scegliTipo('leggio'));
+  bOpen.addEventListener('click', () => scegliTipo('opendyslexic'));
 
   // ---------- righello ----------
   const sopra = crea('div', { class: 'lf-ombra lf-ombra--sopra', 'aria-hidden': 'true' });
